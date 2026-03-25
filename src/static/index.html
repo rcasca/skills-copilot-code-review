@@ -12,13 +12,28 @@
     />
   </head>
   <body>
-    <div class="announcement-banner">
-      📢 Activity registration is open until the end of the month. Don't lose your spot!
+    <!-- Announcement Banner (dynamically populated) -->
+    <div id="announcement-banner" class="announcement-banner hidden" role="region" aria-label="Announcements">
+      <div class="announcement-track">
+        <button class="announcement-nav" id="ann-prev" aria-label="Previous announcement">&#8249;</button>
+        <div class="announcement-content">
+          <span class="announcement-icon" aria-hidden="true">📢</span>
+          <span id="announcement-text"></span>
+        </div>
+        <button class="announcement-nav" id="ann-next" aria-label="Next announcement">&#8250;</button>
+        <span class="announcement-counter" id="announcement-counter"></span>
+      </div>
     </div>
     <header>
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
       <div id="user-controls">
+        <div id="header-actions">
+          <button id="manage-announcements-btn" class="icon-button hidden" aria-label="Manage announcements">
+            <span aria-hidden="true">📢</span>
+            <span>Announcements</span>
+          </button>
+        </div>
         <div id="user-status">
           <button id="login-button" class="icon-button">
             <span class="user-icon">👤</span>
@@ -134,6 +149,56 @@
           <button type="submit">Login</button>
         </form>
         <div id="login-message" class="hidden message"></div>
+      </div>
+    </div>
+
+    <!-- Announcements Management Modal -->
+    <div id="announcements-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="announcements-modal-title">
+      <div class="modal-content announcements-modal-content">
+        <div class="announcements-modal-header">
+          <h3 id="announcements-modal-title">
+            <span aria-hidden="true">📢</span> Manage Announcements
+          </h3>
+          <button class="close-announcements-modal modal-close-btn" aria-label="Close announcements manager">&times;</button>
+        </div>
+
+        <div class="announcements-modal-body">
+          <!-- Existing Announcements List -->
+          <div id="announcements-list-section">
+            <div id="announcements-list-container">
+              <p class="ann-loading">Loading announcements…</p>
+            </div>
+          </div>
+
+          <!-- Add / Edit Form -->
+          <div id="announcement-form-section">
+            <h4 id="announcement-form-title">New Announcement</h4>
+            <form id="announcement-form" novalidate>
+              <input type="hidden" id="announcement-edit-id" value="" />
+              <div class="form-group">
+                <label for="ann-message">Message <span class="required-star" aria-hidden="true">*</span></label>
+                <textarea id="ann-message" rows="3" required placeholder="Enter announcement text…" aria-required="true"></textarea>
+              </div>
+              <div class="ann-dates-row">
+                <div class="form-group">
+                  <label for="ann-start-date">Start Date <span class="optional-label">(optional)</span></label>
+                  <input type="date" id="ann-start-date" aria-label="Announcement start date" />
+                </div>
+                <div class="form-group">
+                  <label for="ann-expiry-date">Expiry Date <span class="required-star" aria-hidden="true">*</span></label>
+                  <input type="date" id="ann-expiry-date" required aria-required="true" aria-label="Announcement expiry date" />
+                </div>
+              </div>
+              <div id="announcement-form-message" class="hidden message" role="alert"></div>
+              <div class="ann-form-actions">
+                <button type="button" id="ann-cancel-edit" class="cancel-btn hidden">Cancel</button>
+                <button type="submit" id="ann-submit-btn">
+                  <span id="ann-submit-label">Add Announcement</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
       </div>
     </div>
 
